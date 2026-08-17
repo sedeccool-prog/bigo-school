@@ -1,0 +1,16 @@
+{
+  "name": "Bigo School",
+  "short_name": "Bigo School",
+  "description": "Gestion scolaire en ligne : élèves, professeurs, classes, notes, bulletins et statistiques.",
+  "lang": "fr",
+  "start_url": "/web/",
+  "scope": "/web/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/web/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/web/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

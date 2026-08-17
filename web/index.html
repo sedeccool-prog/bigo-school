@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Bigo School — Gestion scolaire en ligne : élèves, professeurs, classes, notes, bulletins et statistiques.">
+<link rel="manifest" href="/web/manifest.webmanifest">
+<link rel="icon" href="/web/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/web/assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bigo School">
+<title>Bigo School — Gestion scolaire en ligne</title>
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+
+<!-- ============ ÉCRAN D'OUVERTURE (effets spéciaux) ============ -->
+<div id="splash">
+  <div class="splash-sky">
+    <span class="sp-particle"></span><span class="sp-particle"></span><span class="sp-particle"></span>
+    <span class="sp-particle"></span><span class="sp-particle"></span><span class="sp-particle"></span>
+    <span class="sp-particle"></span><span class="sp-particle"></span><span class="sp-particle"></span>
+    <span class="sp-particle"></span><span class="sp-particle"></span><span class="sp-particle"></span>
+    <div class="splash-sun"></div>
+    <div class="splash-cloud c1"></div><div class="splash-cloud c2"></div>
+    <div class="splash-logo">🏫</div>
+  </div>
+  <div class="splash-title">Bigo <span>School</span></div>
+  <div class="splash-sub">Votre école, simplement gérée en ligne</div>
+  <div class="splash-load"><div class="splash-bar"></div></div>
+</div>
+
+<!-- ============ ÉCRAN DE CONNEXION / INSCRIPTION ============ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <img class="auth-logo" src="/web/assets/icon-512.png" alt="Bigo School">
+    <h1>Bigo School</h1>
+    <p class="auth-sub">Gestion scolaire en ligne — élèves, notes, bulletins et statistiques.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Connexion</button>
+      <button class="auth-tab" data-tab="register">Inscription</button>
+    </div>
+
+    <!-- Connexion -->
+    <div id="tab-login" class="auth-tabpane">
+      <label>Nom de votre école</label>
+      <input type="text" id="loginName" class="input" placeholder="Ex : BIGO SCHOOL" autocomplete="organization">
+      <label>Mot de passe</label>
+      <input type="password" id="loginPassword" class="input" placeholder="Votre mot de passe" autocomplete="current-password">
+      <button class="btn btn-primary btn-block" id="loginBtn">Se connecter</button>
+      <p class="hint">Entrez le nom de votre école et le mot de passe que vous avez choisi à l'inscription.</p>
+    </div>
+
+    <!-- Inscription -->
+    <div id="tab-register" class="auth-tabpane hidden">
+      <label>Nom de l'établissement *</label>
+      <input type="text" id="regName" class="input" placeholder="Ex : BIGO SCHOOL">
+      <div class="row2">
+        <div><label>Pays d'Afrique</label>
+          <select id="regCountry" class="input"><option value="">-- Choisir un pays d'Afrique --</option></select></div>
+        <div><label>Ville</label>
+          <select id="regCity" class="input" disabled><option value="">-- Choisir d'abord le pays --</option></select></div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-detect" id="detectLocBtn">📍 Détecter ma position automatiquement</button>
+      <div class="row2">
+        <div><label>Directeur / Directrice</label><input type="text" id="regDirector" class="input" placeholder="Nom du directeur"></div>
+        <div><label>Téléphone</label><input type="text" id="regPhone" class="input" placeholder="Téléphone de l'école"></div>
+      </div>
+      <label>Adresse</label>
+      <input type="text" id="regAddress" class="input" placeholder="Ex : Rue de l'école n°01">
+      <label>Devise de l'école (facultatif)</label>
+      <input type="text" id="regMotto" class="input" placeholder="Ex : Travail, Discipline, Réussite">
+      <label>Année scolaire</label>
+      <input type="text" id="regYear" class="input" placeholder="Ex : 2026-2027">
+      <label>Mot de passe (4 caractères minimum) *</label>
+      <input type="password" id="regPassword" class="input" placeholder="Choisissez un mot de passe" autocomplete="new-password">
+      <button class="btn btn-primary btn-block" id="registerBtn">Inscrire mon école</button>
+      <p class="hint">En vous inscrivant, vous choisissez un mot de passe pour vous connecter. Le Créateur de Bigo School pourra vous aider si vous l'oubliez.</p>
+    </div>
+
+    <p id="authMsg" class="msg"></p>
+    <div class="divider">— ou —</div>
+    <button class="btn btn-block" id="openCreatorBtn">🔐 Espace Créateur</button>
+  </div>
+</div>
+
+<!-- ============ ESPACE CRÉATEUR ============ -->
+<div id="creatorScreen" class="auth-screen hidden">
+  <div class="auth-card" style="max-width:1200px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h1 style="font-size:20px;margin:0">🔐 Espace Créateur — Bigo School</h1>
+      <button class="btn" id="creatorBackBtn">✕ Fermer</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">Gérez les écoles inscrites : voir leurs informations, réinitialiser un mot de passe, changer une clé d'accès, prolonger un abonnement et valider les paiements.</p>
+
+    <div id="creatorLoginBox" style="margin-top:18px;max-width:360px">
+      <label>Mot de passe Créateur</label>
+      <input type="password" id="creatorPwd" class="input" autocomplete="current-password">
+      <button class="btn btn-primary btn-block" id="creatorLoginBtn" style="margin-top:10px">Se connecter</button>
+      <p id="creatorMsg" class="msg"></p>
+    </div>
+
+    <div id="creatorDash" class="hidden" style="margin-top:18px">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-ctab="schools">Écoles inscrites</button>
+        <button class="auth-tab" data-ctab="payments">Paiements</button>
+        <button class="auth-tab" data-ctab="csettings">Réglages abonnement</button>
+      </div>
+      <div id="ctab-schools" class="ctab">
+        <div class="card" style="margin-top:12px;padding:12px;overflow:auto">
+          <div id="creatorSchoolsWrap"></div>
+        </div>
+      </div>
+      <div id="ctab-payments" class="ctab hidden">
+        <div class="card" style="margin-top:12px;padding:12px;overflow:auto">
+          <div id="creatorPayWrap"></div>
+        </div>
+      </div>
+      <div id="ctab-csettings" class="ctab hidden">
+        <div class="card" style="margin-top:12px;max-width:420px">
+          <label>Montant mensuel (FCFA)</label>
+          <input type="number" id="setAmount" class="input" min="0">
+          <label>Numéro qui reçoit l'argent</label>
+          <input type="text" id="setPhone" class="input">
+          <label>Opérateurs acceptés</label>
+          <input type="text" id="setOperators" class="input">
+          <button class="btn btn-primary" id="setSaveBtn" style="margin-top:12px">💾 Enregistrer</button>
+          <p class="hint">Le montant peut être modifié à tout moment (promotions).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPLICATION ============ -->
+<div id="appScreen" class="app hidden">
+  <div id="expiredOverlay" class="modal hidden">
+    <div class="modal-card">
+      <h3>⚠️ Abonnement expiré</h3>
+      <p id="expiredText" class="muted"></p>
+      <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px;margin:10px 0;font-size:13px">
+        <b>Payer mon abonnement</b>
+        <ol style="margin:6px 0;padding-left:18px;line-height:1.7">
+          <li>Envoyez <b id="expAmount">25 000 FCFA</b> par <span id="expOps">MTN Money, Airtel Money</span> au numéro <b id="expPhone">061916889</b>.</li>
+          <li>Notez le <b>numéro de la transaction</b> reçu par SMS après l'envoi.</li>
+          <li>Saisissez-le ci-dessous puis validez.</li>
+        </ol>
+        <label>Numéro de la transaction *</label>
+        <input type="text" id="expRef" class="input" placeholder="Ex : 2301445879">
+        <div class="row2">
+          <div><label>Opérateur</label><select id="expOp" class="input"><option>MTN Money</option><option>Airtel Money</option></select></div>
+          <div><label>Montant (FCFA)</label><input type="number" id="expAmt" class="input" min="1"></div>
+        </div>
+        <button class="btn btn-primary" id="expPayBtn" style="margin-top:10px">✅ J'ai payé — déclarer mon paiement</button>
+        <p id="expMsg" class="msg"></p>
+      </div>
+      <button class="btn btn-block" id="expLogoutBtn" style="margin-top:8px">🚪 Se déconnecter</button>
+    </div>
+  </div>
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img src="/web/assets/icon-192.png" alt="Bigo School">
+      <div>
+        <b>Bigo School</b>
+        <span id="sideSchool">Mon école</span>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-ico">📊</span>Tableau de bord</button>
+      <button class="nav-item" data-view="classes"><span class="nav-ico">🏫</span>Classes &amp; matières</button>
+      <button class="nav-item" data-view="students"><span class="nav-ico">🧑‍🎓</span>Élèves</button>
+      <button class="nav-item" data-view="teachers"><span class="nav-ico">👨‍🏫</span>Professeurs</button>
+      <button class="nav-item" data-view="grades"><span class="nav-ico">✍️</span>Saisie des notes</button>
+      <button class="nav-item" data-view="bulletins"><span class="nav-ico">📄</span>Bulletins</button>
+      <button class="nav-item" data-view="presences"><span class="nav-ico">✅</span>Présences</button>
+      <button class="nav-item" data-view="annonces"><span class="nav-ico">📣</span>Annonces</button>
+      <button class="nav-item" data-view="acces"><span class="nav-ico">👥</span>Accès</button>
+      <button class="nav-item" data-view="stats"><span class="nav-ico">📈</span>Statistiques</button>
+      <button class="nav-item" data-view="abonnement"><span class="nav-ico">💳</span>Abonnement</button>
+      <button class="nav-item" data-view="settings"><span class="nav-ico">⚙️</span>Paramètres</button>
+    </nav>
+    <div class="side-foot">
+      <button class="btn btn-ghost btn-block" id="logoutBtn">🚪 Se déconnecter</button>
+      <p>© 2026 Bigo School</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h2 id="viewTitle">Tableau de bord</h2>
+      <span id="serverPill" class="pill ok">En ligne</span>
+    </header>
+
+    <section id="view-dashboard" class="view">
+      <div id="dashStats" class="stat-grid"></div>
+      <div class="card">
+        <h3>Effectifs par classe</h3>
+        <div id="dashClasses" class="class-bars"></div>
+      </div>
+      <div class="card">
+        <h3>Bienvenue 👋</h3>
+        <p class="muted" id="dashWelcome">Utilisez le menu à gauche pour gérer vos classes, élèves, professeurs, notes et bulletins.</p>
+      </div>
+    </section>
+
+    <section id="view-classes" class="view hidden">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="addClassBtn">+ Ajouter une classe</button>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Classe</th><th>Niveau / Cycle</th><th>Série</th><th>Matières</th><th>Élèves</th><th class="ta-r">Actions</th></tr></thead>
+          <tbody id="classesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-students" class="view hidden">
+      <div class="toolbar">
+        <select id="studentsClass" class="input"><option value="">Toutes les classes</option></select>
+        <input type="search" id="studentsSearch" class="input search" placeholder="🔍 Rechercher un élève...">
+        <button class="btn" id="matriculesBtn">🔢 Attribuer les matricules</button>
+        <button class="btn btn-primary" id="addStudentBtn">+ Élève</button>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Matricule</th><th>Nom &amp; Prénom(s)</th><th>Classe</th><th>Sexe</th><th>Naissance</th><th>Parent</th><th>Téléphone</th><th class="ta-r">Actions</th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-teachers" class="view hidden">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="addTeacherBtn">+ Professeur</button>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Nom &amp; Prénom(s)</th><th>Téléphone</th><th class="ta-r">Actions</th></tr></thead>
+          <tbody id="teachersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-grades" class="view hidden">
+      <div class="toolbar">
+        <select id="gradesClass" class="input"></select>
+        <select id="gradesTerm" class="input">
+          <option value="1">1er Trimestre</option>
+          <option value="2">2e Trimestre</option>
+          <option value="3">3e Trimestre</option>
+        </select>
+        <button class="btn btn-primary" id="saveGradesBtn">💾 Enregistrer les notes</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap" id="gradesWrap"></div>
+        <p class="hint" id="gradesHint"></p>
+      </div>
+    </section>
+
+    <section id="view-bulletins" class="view hidden">
+      <div class="toolbar">
+        <select id="bulletinClass" class="input"></select>
+        <select id="bulletinTerm" class="input">
+          <option value="1">1er Trimestre</option>
+          <option value="2">2e Trimestre</option>
+          <option value="3">3e Trimestre</option>
+        </select>
+        <select id="bulletinStudent" class="input"></select>
+      </div>
+      <div id="bulletinOutput"></div>
+    </section>
+
+    <section id="view-presences" class="view hidden">
+      <div class="toolbar">
+        <select id="presClass" class="input"></select>
+        <input type="date" id="presDate" class="input">
+        <button class="btn btn-primary" id="savePresBtn">💾 Enregistrer les présences</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap" id="presWrap"></div>
+      </div>
+    </section>
+
+    <section id="view-annonces" class="view hidden">
+      <div class="card">
+        <div class="form-grid">
+          <label>Titre de l'annonce<input type="text" id="annTitle" class="input" placeholder="Ex : Réunion des parents"></label>
+          <label>Publiée par<input type="text" id="annAuthor" class="input" placeholder="Ex : Le Directeur"></label>
+          <label class="full" style="grid-column:1/-1">Contenu<textarea id="annBody" class="input" rows="3" placeholder="Détails de l'annonce..."></textarea></label>
+        </div>
+        <button class="btn btn-primary" id="annAddBtn">📣 Publier l'annonce</button>
+        <p id="annMsg" class="msg"></p>
+      </div>
+      <div class="card">
+        <div id="annList"></div>
+      </div>
+    </section>
+
+    <section id="view-acces" class="view hidden">
+      <div class="card">
+        <div class="form-grid">
+          <label>Nom d'utilisateur<input type="text" id="accUser" class="input" placeholder="Ex : secretariat"></label>
+          <label>Rôle<select id="accRole" class="input"><option>Administration</option><option>Enseignant</option><option>Comptabilité</option></select></label>
+          <label>Mot de passe (4+ caractères)<input type="password" id="accPwd" class="input"></label>
+        </div>
+        <button class="btn btn-primary" id="accAddBtn">+ Créer l'accès</button>
+        <p id="accMsg" class="msg"></p>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Utilisateur</th><th>Rôle</th><th>Statut</th><th class="ta-r">Actions</th></tr></thead>
+          <tbody id="accBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-stats" class="view hidden">
+      <div class="toolbar">
+        <select id="statsClass" class="input"></select>
+        <select id="statsTerm" class="input">
+          <option value="1">1er Trimestre</option>
+          <option value="2">2e Trimestre</option>
+          <option value="3">3e Trimestre</option>
+        </select>
+        <button class="btn btn-primary" id="statsPdfBtn">⬇️ Classement PDF</button>
+        <button class="btn" id="statsCsvBtn">⬇️ Classement CSV</button>
+      </div>
+      <div class="card">
+        <h3 id="statsTitle">Résultats par classe — classement complet</h3>
+        <div class="table-wrap" id="statsWrap"></div>
+      </div>
+    </section>
+
+    <section id="view-abonnement" class="view hidden">
+      <div class="card">
+        <h3>💳 Mon abonnement</h3>
+        <div id="subStatus"></div>
+      </div>
+      <div class="card">
+        <h3>Payer mon abonnement</h3>
+        <ol class="muted" style="margin:0 0 14px;padding-left:18px;line-height:1.7">
+          <li>Envoyez <b id="payAmount">25 000 FCFA</b> par mobile money (<span id="payOps">MTN Money, Airtel Money</span>) au numéro <b id="payPhone">061916889</b>.</li>
+          <li>Vous recevez un message avec le <b>numéro de la transaction</b> (ex : le code reçu après l'envoi).</li>
+          <li>Saisissez ce numéro ci-dessous puis validez : dès la confirmation, votre accès est rétabli automatiquement.</li>
+        </ol>
+        <label>Numéro de la transaction *</label>
+        <input type="text" id="payRef" class="input" placeholder="Ex : 2301445879">
+        <div class="row2">
+          <div><label>Opérateur</label>
+            <select id="payOp" class="input"><option>MTN Money</option><option>Airtel Money</option></select>
+          </div>
+          <div><label>Montant (FCFA)</label><input type="number" id="payAmt" class="input" min="1"></div>
+        </div>
+        <label>Votre numéro de téléphone (optionnel)</label>
+        <input type="text" id="payPhoneInp" class="input" placeholder="Ex : 06 123 45 67">
+        <button class="btn btn-primary" id="paySubmitBtn" style="margin-top:12px">✅ J'ai payé — déclarer mon paiement</button>
+        <p id="payMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <div class="card">
+        <h3>Informations de l'établissement</h3>
+        <div class="form-grid">
+          <label>Nom de l'établissement</label><input type="text" id="setName" class="input">
+          <label>Directeur / Directrice</label><input type="text" id="setDirector" class="input">
+          <label>Téléphone</label><input type="text" id="setPhone" class="input">
+          <label>Ville</label><input type="text" id="setCity" class="input">
+          <label>Pays</label><input type="text" id="setCountry" class="input">
+          <label>Adresse</label><input type="text" id="setAddress" class="input">
+          <label>Devise</label><input type="text" id="setMotto" class="input">
+          <label>Année scolaire</label><input type="text" id="setYear" class="input">
+        </div>
+        <button class="btn btn-primary" id="saveSettingsBtn">💾 Enregistrer</button>
+      </div>
+      <div class="card">
+        <h3>Changer mon mot de passe</h3>
+        <div class="form-grid">
+          <label>Mot de passe actuel</label><input type="password" id="pwdCurrent" class="input" autocomplete="current-password">
+          <label>Nouveau mot de passe</label><input type="password" id="pwdNext" class="input" autocomplete="new-password">
+        </div>
+        <button class="btn" id="changePwdBtn">🔑 Changer le mot de passe</button>
+      </div>
+      <div class="card">
+        <h3>Mon établissement</h3>
+        <p class="muted">Vous pouvez modifier vos informations ici. En cas d'oubli du mot de passe, contactez le Créateur de Bigo School.</p>
+      </div>
+    </section>
+
+    <p id="appMsg" class="msg"></p>
+  </main>
+</div>
+
+<!-- ============ MODALES ============ -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">✕</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="/web/africa.js"></script>
+<script src="/web/app.js"></script>
+<script>
+  (function () {
+    var sp = document.getElementById('splash');
+    function done() {
+      if (!sp) return;
+      sp.classList.add('out');
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 700);
+    }
+    window.addEventListener('load', function () { setTimeout(done, 2600); });
+    setTimeout(done, 4200);
+  })();
+</script>
+</body>
+</html>
